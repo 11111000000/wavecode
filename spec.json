@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "goal": {
     "text": "Wavecode остаётся beat-maker'ом, который нельзя сломать незаметно: архитектурные инварианты, камера, деплой, секреты и запись решений проверяются свежими воспроизводимыми проверками, а не договорённостями.",
     "scope": [
@@ -22,10 +22,7 @@
         "digest": "77e45b3168639d27db36248e35d4804ed641333976094c51b9fadf7288c64aa5",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -48,10 +45,7 @@
         "digest": "f1d58ad98ff074b6da40708e4adc90124d22056a3e78a226e21cacf7b9cd0524",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -74,10 +68,7 @@
         "digest": "9f8acbb0dd1159194ca1a3f964028fa14ec984b89d8f51941655077dc093b5e9",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -100,10 +91,7 @@
         "digest": "7f51717967b029eeb494846bbe53b767c57428ca6a571830b4dd9f3e2a0fb35d",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -129,10 +117,7 @@
         "digest": "7f51717967b029eeb494846bbe53b767c57428ca6a571830b4dd9f3e2a0fb35d",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -155,10 +140,7 @@
         "digest": "3dd0ff1b160c20f43e5fc4b02e8c8dafd213d6acd927a6841b2746edbe3b011c",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -181,10 +163,7 @@
         "digest": "7f51717967b029eeb494846bbe53b767c57428ca6a571830b4dd9f3e2a0fb35d",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -207,10 +186,7 @@
         "digest": "7f51717967b029eeb494846bbe53b767c57428ca6a571830b4dd9f3e2a0fb35d",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -237,10 +213,7 @@
         "digest": "9f8acbb0dd1159194ca1a3f964028fa14ec984b89d8f51941655077dc093b5e9",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         {
           "kind": "verifier",
