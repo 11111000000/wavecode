@@ -9,6 +9,11 @@
  *     → writeSmi(seq)
  *     → Uint8Array
  *
+ * Темп: `opts.bpm` пишется в заголовок SMF, а длительности нот
+ * считаются из того же темпа (1 cycle = 1 такт = 4 доли, см.
+ * `domain/music/tempo.ts`). Поэтому выгруженный файл играет с той же
+ * скоростью, что и score в wavecode, а DAW показывает тот же BPM.
+ *
  * `s()`-паттерны в snippet скипаются на этапе `extractFromHap`:
  * `getFrequency()` возвращает undefined (нет pitch), функция fallback не
  * срабатывает → событие не попадает в массив. Оператор получает warning
@@ -31,6 +36,13 @@ export const exportMidi = (
   Effect.gen(function* () {
     const engine = yield* AudioEngine;
     const cycles = Math.max(1, Math.min(32, opts.cycles | 0));
+    if (!Number.isFinite(opts.bpm) || opts.bpm <= 0) {
+      return {
+        ok: false,
+        error: `некорректный темп: bpm=${opts.bpm}`,
+      } satisfies MIDIExportResult;
+    }
+    const bpm = opts.bpm;
     const exit = yield* Effect.exit(engine.compileAndQuery(snippet, cycles));
     if (exit._tag === 'Failure') {
       const msg = exit.cause._tag === 'Fail'
@@ -45,5 +57,5 @@ export const exportMidi = (
       warnings.push('нет note-событий (snippet содержит только s()-сэмплы или пустой)');
     }
     const bytes = writeSmi(seq);
-    return { ok: true, bytes, warnings } satisfies MIDIExportResult;
+    return { ok: true, bytes, warnings, bpm } satisfies MIDIExportResult;
   });

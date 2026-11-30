@@ -31,6 +31,7 @@ import {
   type MelodyMode,
 } from '~/domain/music/melodyGridTypes';
 import { noteNumberToName, singleNoteSnippet } from '~/domain/music/notes';
+import { formatBpm } from '~/domain/music/tempo';
 import { dispatch, appStore } from '../state/appStore';
 import { evalScore, scheduleGridEdit } from '../state/audioActions';
 import { AudioEngine } from '~/domain/services';
@@ -213,10 +214,9 @@ export function MelodyGrid() {
   };
 
   const bpmLabel = createMemo((): string => {
-    // cps * 60 (≈ BPM at 1 cycle = 1 beat default convention).
+    // Темп транспорта: 1 cycle = 1 такт = 4 доли (domain/music/tempo).
     const cps = appStore.transportState.cps;
-    const bpm = Math.round(cps * 60);
-    return Number.isFinite(bpm) && bpm > 0 ? `${bpm} BPM` : '120 BPM';
+    return `${formatBpm(cps)} BPM`;
   });
 
   return (

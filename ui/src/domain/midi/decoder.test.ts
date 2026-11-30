@@ -24,6 +24,19 @@ const melody = (
   ],
 });
 
+/**
+ * One bar = 16 slots (1/16 of a bar each). The decoder keeps the full
+ * slot count so that mini-notation spreads the notes over the grid
+ * exactly like the source file.
+ */
+const SLOTS = 16;
+
+const pad = (tokens: ReadonlyArray<string>, total = SLOTS): string => {
+  const out = [...tokens];
+  while (out.length < total) out.push('~');
+  return out.join(' ');
+};
+
 describe('midi/decoder detectBpm', () => {
   it('uses seq.bpm when in range', () => {
     expect(detectBpm(melody([], 140))).toBe(140);
@@ -80,7 +93,7 @@ describe('midi/decoder midiToScore', () => {
     const result = midiToScore(seq, {}, gmDrumMap);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.score).toBe('note("c4 e4 g4")');
+    expect(result.score).toBe(`note("${pad(['c4', 'e4', 'g4'])}")`);
   });
 
   it('emits ~ for rest cells', () => {
@@ -91,7 +104,7 @@ describe('midi/decoder midiToScore', () => {
     const result = midiToScore(seq, {}, gmDrumMap);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.score).toBe('note("c4 ~ e4")');
+    expect(result.score).toBe(`note("${pad(['c4', '~', 'e4'])}")`);
   });
 
   it('emits [a,b] chord for simultaneous notes', () => {
@@ -103,7 +116,20 @@ describe('midi/decoder midiToScore', () => {
     const result = midiToScore(seq, {}, gmDrumMap);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.score).toBe('note("[c4,e4,g4]")');
+    expect(result.score).toBe(`note("${pad(['[c4,e4,g4]'])}")`);
+  });
+
+  it('keeps bars apart: one bar = 2 s at 120 BPM', () => {
+    const seq = melody([
+      { midi: 60, timeSec: 0 },
+      { midi: 64, timeSec: 2 },
+    ], 120);
+    const result = midiToScore(seq, {}, gmDrumMap);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.score).toBe(
+      `cat(note("${pad(['c4'])}"), note("${pad(['e4'])}"))`,
+    );
   });
 
   it('emits s() for channel 10 (drums) using GM drum map', () => {
@@ -124,7 +150,7 @@ describe('midi/decoder midiToScore', () => {
     const result = midiToScore(seq, {}, gmDrumMap);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.score).toBe('s("bd ~ sd")');
+    expect(result.score).toBe(`s("${pad(['bd', '~', 'sd'])}")`);
   });
 
   it('wraps in stack() for multi-track', () => {

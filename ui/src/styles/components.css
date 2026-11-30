@@ -3760,6 +3760,12 @@ textarea.ai-textarea:focus-visible {
   color: var(--fg-dim);
   max-width: 220px;
 }
+.midi-io-tempo {
+  color: var(--fg-dim);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
 
 /* =========================================================================
  *  MIXER PANEL
