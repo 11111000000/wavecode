@@ -6,23 +6,29 @@
  *      inter-onset интервала (fallback 120).
  *   2. Канал 10 (SMF drums, 1-indexed) → s(...) через GM-drum-map
  *      (маппинг в application-слое, сюда приходит как `drums: boolean`).
- *   3. Для каждого note-track:
- *      - onset-time в cycle: 1 cycle = 1 quarter (60/bpm секунд)
- *      - quantize к grid (default 16th = 0.25 cycle)
- *      - собрать ноты в массив по cycle-индексам, разделяя ~ для gaps
- *      - emit: note("...") для мелодии, s("[...]"...) для drums
- *   4. ≥2 трека → stack(...). 1 трек → без обёртки.
+ *   3. Время переводится в такты (cycles): 1 cycle = 1 такт =
+ *      `beatsPerCycle` долей (4 при 4/4) — тот же конвент, что и в
+ *      экспортере (`domain/midi/encoder.ts`), поэтому файл,
+ *      выгруженный из wavecode, читается обратно в те же такты.
+ *   4. Ноты квантуются на сетку `quantizeGrid` (по умолчанию 1/16
+ *      такта = 16 ячеек на такт) и собираются в mini-notation:
+ *      один `note("...")`/`s("...")` на такт, такты соединяются
+ *      через `cat(...)`, треки — через `stack(...)`.
+ *      Пустые такты сохраняются (группа из одних `~`), иначе
+ *      последующие такты сдвинулись бы влево.
  *
  * Domain не знает про Strudel, application оборачивает результат
  * в финальный snippet.
  */
 
 import type {
+  MIDINote,
   MIDISequence,
   MIDITrack,
   MIDIImportOptions,
   MIDIImportResult,
 } from './types';
+import { BEATS_PER_CYCLE } from '~/domain/music/tempo';
 
 const PC = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
@@ -34,6 +40,9 @@ const midiToName = (midi: number): string => {
 };
 
 const FALLBACK_BPM = 120;
+
+/** Ячеек на такт при сетке 1/16 такта (16th-note разрешение в 4/4). */
+const SLOTS_PER_CYCLE = 16;
 
 export const detectBpm = (seq: MIDISequence): number => {
   if (seq.bpm >= 30 && seq.bpm <= 300) return Math.round(seq.bpm);
@@ -67,82 +76,103 @@ export type DrumMap = ReadonlyMap<number, string>;
 
 const isDrums = (track: MIDITrack): boolean => track.channel === 10;
 
-const cycleLenSec = (bpm: number): number => 60 / bpm;
+/** Длительность такта (cycle) в секундах при заданном темпе. */
+const cycleLenSec = (bpm: number, beatsPerCycle: number): number =>
+  (beatsPerCycle * 60) / bpm;
 
-const encodeDrums = (
-  track: MIDITrack,
+/** Абсолютный номер ячейки (сетка `grid` тактов) для момента времени. */
+const cellOf = (
+  timeSec: number,
+  cycleLen: number,
   grid: number,
-  bpm: number,
-  drumMap: DrumMap,
-): string | null => {
-  const cls = cycleLenSec(bpm);
-  const cellMap = new Map<number, string[]>();
+): number => Math.floor(timeSec / (cycleLen * grid));
 
+type CellMap = Map<number, string[]>;
+
+const collectCells = (
+  track: MIDITrack,
+  cycleLen: number,
+  grid: number,
+  pick: (note: MIDINote) => string | null,
+): CellMap => {
+  const cells: CellMap = new Map();
   for (const n of track.notes) {
-    const cycle = n.timeSec / cls;
-    const cell = Math.round(cycle / grid);
-    const sample = drumMap.get(Math.round(n.midi));
-    if (!sample) continue;
-    let list = cellMap.get(cell);
-    if (!list) {
-      list = [];
-      cellMap.set(cell, list);
-    }
-    list.push(sample);
-  }
-
-  if (cellMap.size === 0) return null;
-  const cells = [...cellMap.keys()].sort((a, b) => a - b);
-  const maxCell = cells[cells.length - 1] ?? 0;
-  const tokens: string[] = [];
-  for (let i = 0; i <= maxCell; i++) {
-    const list = cellMap.get(i);
-    if (!list) {
-      tokens.push('~');
-    } else if (list.length === 1) {
-      tokens.push(list[0]!);
+    const token = pick(n);
+    if (!token) continue;
+    const cell = cellOf(n.timeSec, cycleLen, grid);
+    if (cell < 0) continue;
+    const list = cells.get(cell);
+    if (list) {
+      list.push(token);
     } else {
-      tokens.push(`[${list.join(',')}]`);
+      cells.set(cell, [token]);
     }
   }
-  return `s("${tokens.join(' ')}")`;
+  return cells;
 };
 
-const encodeNotes = (
-  track: MIDITrack,
-  grid: number,
-  bpm: number,
-): string | null => {
-  const cls = cycleLenSec(bpm);
-  const cellMap = new Map<number, string[]>();
-
-  for (const n of track.notes) {
-    const cycle = n.timeSec / cls;
-    const cell = Math.round(cycle / grid);
-    let list = cellMap.get(cell);
-    if (!list) {
-      list = [];
-      cellMap.set(cell, list);
-    }
-    list.push(midiToName(n.midi));
-  }
-
-  if (cellMap.size === 0) return null;
-  const cells = [...cellMap.keys()].sort((a, b) => a - b);
-  const maxCell = cells[cells.length - 1] ?? 0;
-  const tokens: string[] = [];
-  for (let i = 0; i <= maxCell; i++) {
-    const list = cellMap.get(i);
-    if (!list) {
-      tokens.push('~');
-    } else if (list.length === 1) {
-      tokens.push(list[0]!);
-    } else {
-      tokens.push(`[${list.join(',')}]`);
-    }
-  }
-  return `note("${tokens.join(' ')}")`;
+type Rendered = {
+  /** мини-notation одной строки (трека). */
+  readonly line: string;
 };
+
+/**
+ * Рендерит один трек в mini-notation: по группе на такт, такты
+ * соединяются через `cat(...)`.
+ */
+const renderTrack = (
+  cells: CellMap,
+  slotsPerCycle: number,
+  makeGroup: (slots: ReadonlyArray<string>) => string,
+): Rendered | null => {
+  if (cells.size === 0) return null;
+
+  const byCycle = new Map<number, Map<number, string[]>>();
+  let maxCycle = 0;
+  for (const [cell, tokens] of cells) {
+    const cycle = Math.floor(cell / slotsPerCycle);
+    const slot = cell % slotsPerCycle;
+    maxCycle = Math.max(maxCycle, cycle);
+    let slots = byCycle.get(cycle);
+    if (!slots) {
+      slots = new Map();
+      byCycle.set(cycle, slots);
+    }
+    const list = slots.get(slot);
+    if (list) {
+      list.push(...tokens);
+    } else {
+      slots.set(slot, [...tokens]);
+    }
+  }
+
+  const groups: string[] = [];
+  for (let cycle = 0; cycle <= maxCycle; cycle++) {
+    const slots = new Array<string>(slotsPerCycle).fill('~');
+    const cycleSlots = byCycle.get(cycle);
+    if (cycleSlots) {
+      for (const [slot, tokens] of cycleSlots) {
+        const at = slots[slot];
+        if (at === undefined || at === '~') {
+          slots[slot] = tokens.length === 1 ? tokens[0]! : `[${tokens.join(',')}]`;
+        } else {
+          slots[slot] = `[${at.replace(/^\[|\]$/g, '')},${tokens.join(',')}]`;
+        }
+      }
+    }
+    groups.push(makeGroup(slots));
+  }
+
+  const line =
+    groups.length === 1 ? groups[0]! : `cat(${groups.join(', ')})`;
+  return { line };
+};
+
+const noteGroup = (slots: ReadonlyArray<string>): string =>
+  `note("${slots.join(' ')}")`;
+
+const drumGroup = (slots: ReadonlyArray<string>): string =>
+  `s("${slots.join(' ')}")`;
 
 export const midiToScore = (
   seq: MIDISequence,
@@ -153,7 +183,10 @@ export const midiToScore = (
   const bpm = opts.bpm && opts.bpm >= 30 && opts.bpm <= 300
     ? Math.round(opts.bpm)
     : detectBpm(seq);
-  const grid = opts.quantizeGrid ?? 0.25;
+  const beatsPerCycle = opts.beatsPerCycle ?? BEATS_PER_CYCLE;
+  const grid = opts.quantizeGrid ?? 1 / SLOTS_PER_CYCLE;
+  const slotsPerCycle = Math.max(1, Math.round(1 / grid));
+  const cycleLen = cycleLenSec(bpm, beatsPerCycle);
 
   if (opts.bpm === undefined && seq.bpm > 0) {
     if (seq.bpm < 30 || seq.bpm > 300) {
@@ -167,14 +200,18 @@ export const midiToScore = (
       warnings.push(`канал 10 (drums) пропущен: drumsAsSamples=false`);
       continue;
     }
-    let line: string | null;
+    let rendered: Rendered | null;
     if (isDrums(t)) {
-      line = encodeDrums(t, grid, bpm, drumMap);
+      const cells = collectCells(t, cycleLen, grid, (n) =>
+        drumMap.get(Math.round(n.midi)) ?? null,
+      );
+      rendered = renderTrack(cells, slotsPerCycle, drumGroup);
     } else {
-      line = encodeNotes(t, grid, bpm);
+      const cells = collectCells(t, cycleLen, grid, (n) => midiToName(n.midi));
+      rendered = renderTrack(cells, slotsPerCycle, noteGroup);
     }
-    if (line) {
-      lines.push(line);
+    if (rendered) {
+      lines.push(rendered.line);
     }
   }
 

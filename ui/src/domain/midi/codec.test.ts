@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { Midi } from '@tonejs/midi';
 import { parseSmi, writeSmi } from './codec';
 import type { MIDISequence } from './types';
 
@@ -50,6 +51,29 @@ describe('midi/codec roundtrip', () => {
     const bytes = writeSmi(seq);
     const parsed = parseSmi(bytes);
     expect(parsed.tracks[0]!.channel).toBe(10);
+  });
+
+  it('writes the tempo into the SMF header', () => {
+    const bytes = writeSmi({ ...simpleSeq(), bpm: 140 });
+    expect(parseSmi(bytes).bpm).toBeCloseTo(140, 2);
+  });
+
+  it('places a bar-aligned note on bar ticks (1 bar = 4 beats)', () => {
+    const seq: MIDISequence = {
+      bpm: 120,
+      ppq: 480,
+      durationSec: 2,
+      tracks: [
+        {
+          channel: 1,
+          notes: [{ midi: 60, timeSec: 2, durationSec: 0.5, velocity: 0.8 }],
+        },
+      ],
+    };
+    const midi = new Midi(writeSmi(seq));
+    expect(midi.header.tempos[0]!.bpm).toBe(120);
+    // 2 s at 120 BPM = one bar = 4 quarters = 4 * 480 ticks
+    expect(midi.tracks[0]!.notes[0]!.ticks).toBe(4 * 480);
   });
 
   it('parses with empty tracks', () => {

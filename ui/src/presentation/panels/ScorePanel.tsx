@@ -11,6 +11,7 @@ import { getDebug } from '~/infrastructure/audio/LiveAudioEngine';
 import { CodeMirrorEditor, type CodeMirrorEditorApi } from '../components/CodeMirrorEditor';
 import { MiniNotationToolbar } from '../components/MiniNotationToolbar';
 import { PianoKeyboard } from '../components/PianoKeyboard';
+import { MidiIOButtons } from '../components/MidiIOButtons';
 import { Pianoroll } from '../components/Pianoroll';
 import {
   setEditorFocused,
@@ -368,6 +369,8 @@ export function ScorePanel() {
           </div>
         </Show>
       </div>
+
+      <MidiIOButtons />
     </div>
   );
 }

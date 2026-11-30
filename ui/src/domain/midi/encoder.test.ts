@@ -21,14 +21,37 @@ describe('midi/encoder hapsToSequence', () => {
     expect(seq.tracks[1]!.notes.length).toBe(1);
   });
 
-  it('converts cycles to seconds via 60/bpm', () => {
+  it('converts cycles to seconds via 4 beats per cycle', () => {
     const events: NoteEvent[] = [
       { midi: 60, startCycle: 0, endCycle: 0.5, velocity: 100, channel: 1 },
     ];
     const { seq } = hapsToSequence(events, opts);
     const note = seq.tracks[0]!.notes[0]!;
     expect(note.timeSec).toBeCloseTo(0, 6);
-    expect(note.durationSec).toBeCloseTo(0.25, 6);
+    // half a bar at 120 BPM = 1 s
+    expect(note.durationSec).toBeCloseTo(1, 6);
+  });
+
+  it('maps one cycle to one bar, so the tempo survives the export', () => {
+    const events: NoteEvent[] = [
+      { midi: 60, startCycle: 0, endCycle: 1, velocity: 100, channel: 1 },
+    ];
+    // 120 BPM = cps 0.5 → one bar = 2 s
+    const { seq } = hapsToSequence(events, opts);
+    expect(seq.bpm).toBe(120);
+    expect(seq.tracks[0]!.notes[0]!.durationSec).toBeCloseTo(2, 6);
+
+    // 60 BPM = cps 0.25 → one bar = 4 s
+    const slower = hapsToSequence(events, { bpm: 60, cycles: 1 });
+    expect(slower.seq.tracks[0]!.notes[0]!.durationSec).toBeCloseTo(4, 6);
+  });
+
+  it('honours a custom beatsPerCycle', () => {
+    const events: NoteEvent[] = [
+      { midi: 60, startCycle: 0, endCycle: 1, velocity: 100, channel: 1 },
+    ];
+    const { seq } = hapsToSequence(events, { ...opts, beatsPerCycle: 1 });
+    expect(seq.tracks[0]!.notes[0]!.durationSec).toBeCloseTo(0.5, 6);
   });
 
   it('skips out-of-range midi', () => {

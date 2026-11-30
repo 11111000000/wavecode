@@ -5,6 +5,7 @@ import {
 import { Effect } from 'effect';
 import { AudioEngine } from '~/domain/services';
 import { AppLayer } from '~/infrastructure/composition';
+import { formatBpm } from '~/domain/music/tempo';
 import {
   cps,
   setCpsLocal,
@@ -54,7 +55,6 @@ const PRESET_CPS_LABELS: ReadonlyArray<{ value: number; label: string }> = [
   { value: 1.0, label: '240' },
 ];
 
-const formatBpm = (cpsValue: number): number => Math.round(60 * cpsValue * 2);
 const formatCps = (cpsValue: number): string => cpsValue.toFixed(2);
 const formatSwing = (s: number): string => s.toFixed(2);
 

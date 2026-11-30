@@ -4,6 +4,7 @@ import { appStore, dispatch } from '../state/appStore';
 import { exportMidi } from '~/application/midi/exportMidi';
 import { importMidi } from '~/application/midi/importMidi';
 import { AppLayer } from '~/infrastructure/composition';
+import { cpsToBpm, BEATS_PER_CYCLE } from '~/domain/music/tempo';
 import type { MIDIExportResult, MIDIImportResult } from '~/domain/midi/types';
 
 /**
@@ -13,15 +14,23 @@ import type { MIDIExportResult, MIDIImportResult } from '~/domain/midi/types';
  * Поддерживает:
  *   - `.mid` / `.midi` — через application/midi/{importMidi,exportMidi}
  *   - `.strudel.txt` / `.js` / `.txt` — lossless text round-trip
+ *
+ * Темп: MIDI-файл выгружается с тем же темпом, что идёт в транспорте
+ * (cps → BPM через `domain/music/tempo.ts`), а 1 cycle = 1 такт.
+ * Поэтому файл играет ровно с той же скоростью, что и score в
+ * wavecode, и DAW показывает тот же BPM.
  */
 
 const MIDI_ACCEPT = '.mid,.midi';
 const TEXT_ACCEPT = '.strudel.txt,.js,.txt';
 
-const defaultTextName = (): string => {
-  const stamp = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
-  return `wavecode-score-${stamp}.strudel.txt`;
-};
+const stamp = (): string =>
+  new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
+
+const defaultTextName = (): string => `wavecode-score-${stamp()}.strudel.txt`;
+
+const defaultMidiName = (bpm: number): string =>
+  `wavecode-score-${stamp()}-${Math.round(bpm)}bpm.mid`;
 
 const triggerDownload = (bytes: Uint8Array, filename: string, mime: string): void => {
   const blob = new Blob([bytes as BlobPart], { type: mime });
@@ -75,6 +84,10 @@ export function MidiIOButtons() {
   const [warnings, setWarnings] = createSignal<ReadonlyArray<string>>([]);
   const lastUrl: { current: string | null } = { current: null };
 
+  /** Темп транспорта в BPM — из живого состояния store, не из константы. */
+  const bpm = createMemo((): number => cpsToBpm(appStore.transportState.cps));
+  const cps = createMemo((): number => appStore.transportState.cps);
+
   onCleanup(() => {
     if (lastUrl.current) URL.revokeObjectURL(lastUrl.current);
   });
@@ -117,17 +130,19 @@ export function MidiIOButtons() {
     setError(null);
     setWarnings([]);
     try {
+      const tempo = bpm();
       const result: MIDIExportResult = await Effect.runPromise(
         exportMidi(appStore.score, {
-          bpm: 120,
+          bpm: tempo,
           cycles: cycles(),
+          beatsPerCycle: BEATS_PER_CYCLE,
         }).pipe(Effect.provide(AppLayer)),
       );
       if (!result.ok) {
         setError(result.error);
         return;
       }
-      triggerDownload(result.bytes, defaultTextName().replace(/\.strudel\.txt$/, '.mid'), 'audio/midi');
+      triggerDownload(result.bytes, defaultMidiName(result.bpm), 'audio/midi');
       if (result.warnings.length) setWarnings(result.warnings);
     } catch (e) {
       setError(`экспорт MIDI: ${e instanceof Error ? e.message : String(e)}`);
@@ -176,6 +191,13 @@ export function MidiIOButtons() {
         <button type="button" class="midi-io-btn" disabled={busy()} onClick={handleExportText}>
           📤 Текст
         </button>
+        <span
+          class="midi-io-tempo"
+          data-testid="midi-io-tempo"
+          title="Темп транспорта попадёт в MIDI-файл (1 цикл = 1 такт)"
+        >
+          {Math.round(bpm())} BPM · {cps().toFixed(2)} cps
+        </span>
       </div>
       <Show when={error()}>
         <div class="midi-io-err">{error()}</div>
