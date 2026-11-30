@@ -265,8 +265,8 @@ const checkSpec = () => {
   } catch (error) {
     return [`spec.json: не читается как JSON (${error.message})`];
   }
-  if (spec.schema_version !== 5) {
-    violations.push(`spec.json: schema_version=${spec.schema_version}, ожидался 5`);
+  if (spec.schema_version !== 7) {
+    violations.push(`spec.json: schema_version=${spec.schema_version}, ожидался 7`);
   }
   if (spec.goal === null || spec.goal === undefined) {
     violations.push('spec.json: нет цели (goal)');
