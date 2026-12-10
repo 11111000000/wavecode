@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > **Russian version:** [CHANGELOG.ru.md](CHANGELOG.ru.md) (planned, see issue #TBD).
 > For now, this file is bilingual — section headers in English, content in English.
 
+## [Unreleased] — 2026-12-02
+
+### Changed
+- **Licence: Apache-2.0 → AGPL-3.0-or-later.** Owner decision of
+  2026-12-02 (legal memo `ЮрОтдел/1_projects/05_wavecode/2026-12-02_reshenie-agpl-dlya-wavecode.md`).
+  Basis: direct `superdough` dependency (AGPL-3.0-or-later) — under AGPL § 6
+  the licence terms extend to the combined work, so the project itself cannot
+  stay under Apache-2.0. Copies distributed before this date remain
+  Apache-2.0 (irrevocable grants, § 3 Apache-2.0). **Commit history and the
+  previous `LICENSE` were not rewritten** — the change applies to new
+  versions.
+- `LICENSE` replaced with the full AGPL-3.0 text.
+- `NOTICE` rebuilt from the actual prod closure of `ui/pnpm-lock.yaml`
+  (114 packages): superdough and the whole strudel family are listed with
+  attribution, plus every other third-party package with its licence.
+  Regenerate with `python3 scripts/notice-deps.py`.
+- SPDX headers (`AGPL-3.0-or-later` + copyright) added to all first-party
+  source files — `python3 scripts/add-spdx-headers.py`.
+- `package.json` / `ui/package.json`: `license`, `author`, `contributors`,
+  `homepage`, `repository`, `bugs`, `copyright` now point at
+  ООО «Сибирские ресурсы».
+- LiteLLM **master key removed from the bundle path**: `bin/check-llm-key.sh`
+  now fails the build when `VITE_LLM_PROXY_KEY` equals the server master key,
+  and `bin/deploy.sh` scans the built `ui/dist` for it. A per-app key is
+  required — the proxy must serve virtual keys first (no database yet).
+- Consent gate wording bumped to `v2` (Apache-2.0 → AGPL-3.0-or-later,
+  copyright holder → ООО «Сибирские ресурсы»).
+
+### Added
+- «О программе → Открытый код» screen (`#/about`) with the exact-version
+  source link, licence text and NOTICE — AGPL § 6 and § 13.
+- Permanent legal pages served by the app and the site: `/terms`,
+  `/privacy`, `/license`, `/notice` (`ui/public/*.html`,
+  `scripts/build-legal-pages.py`).
+- `scripts/notice-deps.py` + `scripts/notice-licenses.json` — reproducible
+  third-party licence inventory.
+- `scripts/add-spdx-headers.py` — reproducible SPDX headers.
+- `docs/rustore-build.md` — native build pipeline for RuStore.
+
 ## [0.1.0] — 2026-10-18
 
 First properly versioned release. Built on the `fix/v0.1.0-release-prep`

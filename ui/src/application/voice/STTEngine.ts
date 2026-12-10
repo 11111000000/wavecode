@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * STTEngine — application-layer service tag for speech-to-text
  * implementations (WebSpeechSTT today; the server relay tomorrow).

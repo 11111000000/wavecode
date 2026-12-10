@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { createSignal, type Accessor } from 'solid-js';
 import type { EditorView } from '@codemirror/view';
 import { argText, argLeadingName, parseScore } from '~/domain/strudel';

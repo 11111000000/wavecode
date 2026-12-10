@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * consoleGlobals — глобальные перехватчики ошибок, маршрутизирующие их
  * в consoleStore. Заменяет patch в DebugPanel.tsx, но без console.log

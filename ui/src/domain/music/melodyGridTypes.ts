@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Melody Grid types: 16 columns (steps) × 36 pitch rows (C3..B5).
  *

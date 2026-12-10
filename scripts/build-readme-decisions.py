@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 ООО «Сибирские ресурсы»
 """build-readme-decisions.py — generate a markdown table of architectural
 decisions from `decisions/*.yaml` for inclusion in README.md / README.en.md.
 

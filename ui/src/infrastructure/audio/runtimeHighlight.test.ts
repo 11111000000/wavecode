@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Pure-logic + bridge-level tests for the runtime mini-notation
  * highlight bridge. The rAF / queueMicrotask plumbing is injected via

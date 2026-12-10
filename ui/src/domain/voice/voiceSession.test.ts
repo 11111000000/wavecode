@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Voice-session reducer tests: pin the full transition table
  * from `decisions/wavecode-voice-fab.yaml`.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Effect, Layer, type Context } from 'effect';
 import { LLMClient, type CompletionRequest, type CompletionChunk } from '~/domain/services';
 

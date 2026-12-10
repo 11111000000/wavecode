@@ -7,7 +7,7 @@
 > 🇬🇧 **English version:** [README.en.md](README.en.md) · 🇷🇺 Этот файл — основной
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"/></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-AGPL_3.0_or_later-blue.svg"/></a>
   <a href=".github/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/11111000000/wavecode/ci.yml?branch=master&label=CI&logo=githubactions&logoColor=white"/></a>
   <a href="https://wavecode.sibres.tech/"><img alt="Live demo" src="https://img.shields.io/badge/demo-wavecode.sibres.tech-ffb547?logo=googlechrome&logoColor=white"/></a>
   <a href="https://github.com/11111000000/wavecode"><img alt="Repo" src="https://img.shields.io/badge/gitverse-11111000000/wavecode-1f6feb?logo=git&logoColor=white"/></a>
@@ -170,7 +170,7 @@ wavecode/
 ├── README.md              этот файл (RU)
 ├── README.en.md           English version
 ├── AGENTS.md              протокол для AI-агентов (math-coding, git)
-├── LICENSE                Apache-2.0
+├── LICENSE                AGPL-3.0-or-later
 ├── NOTICE                 third-party attributions
 ├── CONTRIBUTING.md        как контрибутить
 ├── CHANGELOG.md           история релизов
@@ -218,7 +218,18 @@ Issue templates: [bug report](.github/ISSUE_TEMPLATE/bug.yml) · [feature reques
 
 ## Лицензия
 
-[Apache License 2.0](LICENSE) — Copyright © 2026 Petr Kosov и контрибьюторы. Полный текст — [LICENSE](LICENSE). Third-party attributions — [NOTICE](NOTICE).
+[GNU Affero General Public License v3.0 или новее (AGPL-3.0-or-later)](LICENSE) —
+Copyright © 2026 ООО «Сибирские ресурсы». Полный текст — [LICENSE](LICENSE),
+атрибуция сторонних компонентов — [NOTICE](NOTICE).
+
+С 02.12.2026 проект распространяется как открытый код: решение владельца
+опирается на прямой импорт `superdough` (AGPL-3.0-or-later) — по AGPL § 6
+условия лицензии распространяются на произведение целиком. Копии, отданные
+до этой даты, остаются под Apache-2.0 (права безотзывны).
+
+Исходный код этой версии, текст лицензии и NOTICE доступны в приложении
+(«О программе → Открытый код») и на страницах `/license`, `/notice`,
+`/terms`, `/privacy` сайта [wavecode.sibres.tech](https://wavecode.sibres.tech).
 
 ## Контакты
 

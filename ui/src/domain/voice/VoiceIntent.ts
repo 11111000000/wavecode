@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Voice intent tagged union: every routing decision the voice-AI
  * pipeline can produce lands here as one of seven `kind`s. The

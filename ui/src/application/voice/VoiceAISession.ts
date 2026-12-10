@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * VoiceAISession — orchestrator that wraps the pure
  * `voiceSessionReducer` from `domain/voice/voiceSession.ts` with

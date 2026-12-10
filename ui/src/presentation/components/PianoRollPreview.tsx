@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { For, Show, createMemo, createSignal, type JSX } from 'solid-js';
 import type { AudioNote } from '~/domain/audio/micCapture';
 import type { Transient, OnsetType } from '~/domain/audio/transient';

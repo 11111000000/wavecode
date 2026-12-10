@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Context, type Effect } from 'effect';
 import type { LayerMix, Message } from './types';
 import type { NoteEvent } from './midi/encoder';

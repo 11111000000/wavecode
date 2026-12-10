@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Pure обёртка над @tonejs/midi — парсер и писатель Standard MIDI File.
  *

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * ServerWhisperSTT tests — the parts of the engine that do not need
  * a microphone, ffmpeg or the 4-vCPU whisper host:

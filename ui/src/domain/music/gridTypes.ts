@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Step Grid типы: 4 строки × 8 колонок drum-pad layout.
  * Каждая ячейка = boolean (note on/off). 4 строки = kick / snare /

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * FallbackSTT — an `STTEngine` decorator that runs a primary engine
  * and retries once on a secondary when the primary fails with a

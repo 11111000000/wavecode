@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /* <reference types="solid-js" /> */
 /**
  * Admin — debug inspector route mounted at `#/admin`.

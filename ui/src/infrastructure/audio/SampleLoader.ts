@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Sample loaders — register CC0 sample banks (piano + drums + synth)
  * with Strudel. Each loader is called from `loadAllSamples()` at

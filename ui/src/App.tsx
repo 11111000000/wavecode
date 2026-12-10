@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { createSignal, createEffect, onMount, Show, untrack, type JSX } from 'solid-js';
 import { setTab, getActiveTab, getMobileMode, setMobileMode, openKindSheet, type MobileMode } from './presentation/state/uiState';
 import { dispatch } from './presentation/state/appStore';
@@ -16,6 +18,7 @@ import { useHashRoute, openAdmin } from './presentation/state/useHashRoute';
 import { installConsoleGlobals } from './presentation/components/consoleGlobals';
 import { AppShellView } from './presentation/components/app/AppShellView';
 import { Admin } from './presentation/pages/Admin';
+import { About } from './presentation/pages/About';
 import { Landing } from './presentation/components/landing/Landing';
 import { WelcomeTour } from './presentation/components/tour/WelcomeTour';
 import { DisclaimerGate } from './presentation/components/DisclaimerGate';
@@ -27,17 +30,23 @@ import { selectSttLayer } from './infrastructure/stt/selectSttLayer';
 export function App(): JSX.Element {
   const route = useHashRoute();
   const gate = useConsentGate();
+  // «О программе» — экран про лицензию и исходники (AGPL § 6). Он должен
+  // открываться без принятия условий: иначе ревьюер RuStore не увидит
+  // ссылку на исходники, не приняв гейт. Поэтому этот роут живёт ВНЕ
+  // inert-обёртки и без гейта.
+  const aboutRoute = (): boolean => route() === 'about';
   return (<>
     {/* `display: contents` so this wrapper adds no box of its own — it
         exists only to carry `inert` while the legal gate is up, which is
         what stops clicks and Tab from reaching the app behind the
         overlay. See decisions/wavecode-disclaimer-gate.yaml. */}
-    <div class="app-root" inert={gate.visible() ? true : undefined}>
+    <Show when={aboutRoute()}><About /></Show>
+    <div class="app-root" inert={!aboutRoute() && gate.visible() ? true : undefined}>
       <Show when={route() === 'landing'}><Landing /></Show>
       <Show when={route() === 'app'}><AppShell /></Show>
       <Show when={route() === 'admin'}><Admin /></Show>
     </div>
-    <DisclaimerGate gate={gate} />
+    <Show when={!aboutRoute()}><DisclaimerGate gate={gate} /></Show>
     {/* The tour must not start under the gate: you cannot be onboarded
         into an app you are not allowed to touch yet. */}
     <WelcomeTour blocked={gate.pending()} />

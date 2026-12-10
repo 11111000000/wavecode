@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { createSignal, For, onCleanup, onMount, Show, type JSX } from 'solid-js';
 import { searchTools, type ToolEntry } from '~/presentation/state/toolRegistry';
 

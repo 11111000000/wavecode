@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * VoiceAISession tests — exercise the orchestrator's wiring between
  * the pure `voiceSessionReducer` and Effect-typed IO (a fake STT, a

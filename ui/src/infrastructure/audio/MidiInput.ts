@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * WebMIDI input — optional, only available in Chrome/Edge/Firefox.
  * iOS Safari: `navigator.requestMIDIAccess` is undefined → silently

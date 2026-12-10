@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Pure helpers for the VisualizerPanel — extracted so we can unit-test
  * them without a DOM, AnalyserNode, or AudioContext. No imports from

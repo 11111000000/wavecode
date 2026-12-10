@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * preloadLandingSamples — fire-and-forget sample-bank preload
  * triggered by the Landing page mount.

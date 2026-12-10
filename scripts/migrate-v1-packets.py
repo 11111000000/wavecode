@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 ООО «Сибирские ресурсы»
 """
 Migrate wavecode v1.0 packets (math/<name>/packet.md) to math-coding 3.3
 decisions (decisions/<id>.yaml) and v1.0 witness files to math-coding 3.3

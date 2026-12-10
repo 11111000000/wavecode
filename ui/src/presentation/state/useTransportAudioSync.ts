@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Effect } from 'effect';
 import { onCleanup, createRoot, createEffect, untrack } from 'solid-js';
 import { cps, swingAmount, swingDivisor } from './transportState';

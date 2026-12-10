@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * sync-mediapipe-assets — publish the MediaPipe runtime + model to
  * `ui/public/` so the app serves both from its own origin.

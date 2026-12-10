@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * micAudioContext — the ONE AudioContext the microphone path uses,
  * created inside a user gesture.

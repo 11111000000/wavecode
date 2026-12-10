@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { test, expect, type Page } from '@playwright/test';
 import { APP_URL } from './support/appUrl';
 

@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 ООО «Сибирские ресурсы»
 # bin/deploy.sh — собрать wavecode и развернуть в /var/lib/wavecode/dist/.
 #
 # Что делает:
-#   1. Проверяет наличие .env.local (с per-app LLM-ключом).
+#   1. Проверяет наличие .env.local (с per-app LLM-ключом) и что туда НЕ
+#      попал master-ключ LiteLLM (bin/check-llm-key.sh).
 #   2. pnpm install (если node_modules отсутствует).
 #   3. pnpm build → ui/dist/
-#   4. sudo cp -r ui/dist/* → /var/lib/wavecode/dist/ (caddy:caddy).
+#   4. Сканирует ui/dist на master-ключ: ключ в бандле означает, что
+#      доступ к LLM уезжает наружу вместе с приложением — такую сборку
+#      нельзя ни публиковать в RuStore, ни выкладывать в прод.
+#   5. sudo cp -r ui/dist/* → /var/lib/wavecode/dist/ (caddy:caddy).
 #
 # После deploy:
 #   • https://wavecode.sibres.tech/  — публичный URL (Caddy public listener)
@@ -61,6 +67,26 @@ fi
 # 4. Build.
 echo "==> pnpm build"
 "$PNPM" build
+
+# 4a. Guard: master-ключ LiteLLM не должен оказаться в бандле.
+# check-llm-key.sh смотрит на .env.local; здесь проверяем фактический
+# результат сборки — если ключ всё-таки попал в dist, публикацию стопим.
+MASTER_KEY_FILE="/etc/secrets/llm-proxy/master.key"
+if [ -r "$MASTER_KEY_FILE" ]; then
+  MASTER_KEY=$(grep -E '^LITELLM_MASTER_KEY=' "$MASTER_KEY_FILE" | head -1 | cut -d= -f2- | tr -d '"'"'"' ')
+  if [ -n "$MASTER_KEY" ]; then
+    echo "==> scanning ui/dist for the master key"
+    if grep -rl -F -e "$MASTER_KEY" "$UI_DIR/dist" >/dev/null 2>&1; then
+      echo "ERROR: master-ключ LiteLLM найден в ui/dist — сборка не публикуется."
+      echo "  Ключ в бандле = открытый доступ к LLM от имени ООО."
+      echo "  Выпусти per-app ключ (см. ui/.env.example) и пересобери."
+      exit 1
+    fi
+    echo "✓ master-ключа в бандле нет"
+  fi
+else
+  echo "WARNING: $MASTER_KEY_FILE недоступен — бандл не проверен на master-ключ."
+fi
 
 # 5. Deploy to /var/lib/wavecode/dist (Caddy needs read access there).
 echo "==> sudo cp -r $UI_DIR/dist/* → $DEPLOY_DIR/"

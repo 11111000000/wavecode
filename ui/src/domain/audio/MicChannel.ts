@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Mic channel abstraction: an open owner-side slot for a mic-related
  * resource. Encodes the rule that a single MediaStream (or any

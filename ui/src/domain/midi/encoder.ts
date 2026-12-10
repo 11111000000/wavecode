@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Pure структурный конвертер: массив извлечённых note-событий →
  * MIDISequence (1+ треков по каналам).

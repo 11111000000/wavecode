@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * selectSttLayer tests — the decision table only. No DOM probing
  * here on purpose: `resolveSttEngine` takes capabilities as an

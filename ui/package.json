@@ -3,6 +3,19 @@
   "version": "0.2.4-voice",
   "private": true,
   "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "ООО «Сибирские ресурсы» <wavecode-security@kosov.online>",
+  "contributors": "wavecode contributors",
+  "homepage": "https://wavecode.sibres.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/11111000000/wavecode.git",
+    "directory": "ui"
+  },
+  "bugs": {
+    "url": "https://github.com/11111000000/wavecode/issues"
+  },
+  "copyright": "Copyright (C) 2026 ООО «Сибирские ресурсы»",
   "engines": {
     "node": ">=20.10"
   },

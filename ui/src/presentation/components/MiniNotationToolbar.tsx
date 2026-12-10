@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { EditorView } from '@codemirror/view';
 import { For, createSignal, onCleanup, onMount } from 'solid-js';
 import type { CodeMirrorEditorApi } from './CodeMirrorEditor';

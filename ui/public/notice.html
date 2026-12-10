@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOTICE — wavecode</title>
+<meta name="description" content="Уведомления об авторском праве и сторонние компоненты wavecode.">
+<style>
+  :root { color-scheme: light dark; --fg:#18181b; --bg:#fafafa; --muted:#5b5b66; --line:#d9d9e0; --accent:#3b5bdb; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e6; --bg:#101013; --muted:#a0a0ad; --line:#2c2c33; --accent:#93a8ff; } }
+  body { margin:0; padding:2.5rem 1.25rem 4rem; background:var(--bg); color:var(--fg);
+         font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:46rem; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:0 0 .4rem; }
+  .lead { color:var(--muted); margin:0 0 2rem; }
+  a { color:var(--accent); }
+  pre { white-space:pre-wrap; word-wrap:break-word; font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        border:1px solid var(--line); border-radius:.6rem; padding:1rem 1.15rem; background:rgba(127,127,127,.06); }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>NOTICE</h1>
+<p class="lead">Уведомления об авторском праве и сторонние компоненты wavecode.</p>
+<pre>wavecode
+Copyright (C) 2026 ООО «Сибирские ресурсы» (ИНН 3801122084, ОГРН 1123801004887)
+
+wavecode распространяется на условиях GNU Affero General Public License,
+version 3 or later (AGPL-3.0-or-later). Полный текст лицензии — в файле
+LICENSE рядом с этим NOTICE.
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Affero
+    General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Авторские права участников проекта сохранены в истории коммитов
+репозитория (AGPL § 5 (d)).
+
+────────────────────────────────────────────────────────────────────────────
+1. Смена лицензии (02.12.2026)
+────────────────────────────────────────────────────────────────────────────
+
+До 02.12.2026 wavecode распространялся под Apache License 2.0. Решение
+владельца проекта от 02.12.2026: продукт распространяется как открытый код
+под AGPL-3.0-or-later. Основание — прямой импорт `superdough` и
+`@strudel/webaudio` (AGPL-3.0-or-later): по AGPL § 6 условия лицензии
+распространяются на произведение целиком, оставить собственный код под
+Apache-2.0 и включить AGPL-компонент в сборку нельзя.
+
+Копии, отданные до 02.12.2026, остаются под Apache-2.0: предоставленные
+лицензией права безотзывны (§ 3 Apache-2.0). История коммитов и прежний
+текст LICENSE не переписывались — смена лицензии действует на новые версии.
+
+────────────────────────────────────────────────────────────────────────────
+2. Соответствующий исходный код (AGPL § 6, § 13)
+────────────────────────────────────────────────────────────────────────────
+
+Исходный код этой версии — публичный репозиторий wavecode; ссылка на
+конкретный коммит сборки и архив исходников показываются в приложении:
+«О программе → Открытый код», и на странице wavecode.sibres.tech/about.
+Образовавшееся сетевое взаимодействие с этой версией через
+wavecode.sibres.tech сопровождается тем же предложением исходников
+(AGPL § 13).
+
+────────────────────────────────────────────────────────────────────────────
+3. Сторонние компоненты
+────────────────────────────────────────────────────────────────────────────
+
+Перечень собран по фактическому prod-замыканию `ui/pnpm-lock.yaml` — тем
+пакетам, которые реально попадают в бандл (114 пакетов). Пересобрать:
+
+    python3 scripts/notice-deps.py            # блок ниже
+    python3 scripts/notice-deps.py --refresh  # обновить снимок лицензий
+
+Снимок ответов npm-реестра — `scripts/notice-licenses.json`.
+
+3.1. Копилефт-компоненты (AGPL-3.0-or-later) — семейство strudel, от
+которого зависит звуковое ядро wavecode. Атрибуция по § 5 (d) AGPL:
+
+  • superdough 1.3.0 — (c) Felix Roos — https://codeberg.org/uzu/strudel
+    (пакет superdough монорепозитория strudel)
+  • supradough 1.2.4 — (c) Felix Roos — https://codeberg.org/uzu/strudel
+  • @strudel/core 1.2.6, @strudel/draw 1.2.6, @strudel/mini 1.2.6,
+    @strudel/tonal 1.2.6, @strudel/transpiler 1.2.6, @strudel/webaudio 1.3.0 —
+    (c) Felix Roos и участники strudel — https://codeberg.org/uzu/strudel
+  • @kabelsalat/core 0.4.0, @kabelsalat/lib 0.4.1, @kabelsalat/web 0.4.1 —
+    (c) Felix Roos — https://codeberg.org/uzu/strudel
+
+Код этих компонентов wavecode не изменял: в сборку они попадают как есть.
+Соответствующий исходный код — в репозиториях, указанных выше.
+
+3.2. Полный перечень пакетов prod-замыкания — по снимку замка:
+
+AGPL-3.0-or-later
+  • @kabelsalat/core 0.4.0
+  • @kabelsalat/lib 0.4.1
+  • @kabelsalat/web 0.4.1
+  • @strudel/core 1.2.6 — https://codeberg.org/uzu/strudel.git
+  • @strudel/draw 1.2.6 — https://codeberg.org/uzu/strudel.git
+  • @strudel/mini 1.2.6 — https://codeberg.org/uzu/strudel.git
+  • @strudel/tonal 1.2.6 — https://codeberg.org/uzu/strudel.git
+  • @strudel/transpiler 1.2.6 — https://codeberg.org/uzu/strudel.git
+  • @strudel/webaudio 1.3.0 — https://codeberg.org/uzu/strudel.git
+  • superdough 1.3.0 — https://codeberg.org/uzu/strudel.git
+  • supradough 1.2.4 — https://codeberg.org/uzu/strudel.git
+
+Apache-2.0
+  • @mediapipe/tasks-vision 1.2.3
+  • detect-libc 2.1.2 — git://github.com/lovell/detect-libc.git
+  • djipevents 2.0.7
+  • idb-keyval 6.3.0 — https://github.com/jakearchibald/idb-keyval.git
+  • webmidi 3.3.1 — https://github.com/djipco/webmidi.git
+
+BSD-2-Clause
+  • escodegen 2.1.0 — ssh://git@github.com/estools/escodegen.git
+  • esprima 4.0.1 — https://github.com/jquery/esprima.git
+  • estraverse 5.3.0 — ssh://git@github.com/estools/estraverse.git
+  • esutils 2.0.3 — ssh://git@github.com/estools/esutils.git
+
+BSD-3-Clause
+  • source-map 0.6.1 — ssh://git@github.com/mozilla/source-map.git
+
+ISC
+  • chord-voicings 0.0.1 — https://github.com/felixroos/chord-voicings.git
+
+MIT
+  • @babel/runtime 7.29.10 — https://github.com/babel/babel.git
+  • @codemirror/autocomplete 6.20.3 — https://code.haverbeke.berlin/codemirror/autocomplete.git
+  • @codemirror/commands 6.11.1 — https://code.haverbeke.berlin/codemirror/commands.git
+  • @codemirror/language 6.13.1 — https://code.haverbeke.berlin/codemirror/language.git
+  • @codemirror/lint 6.9.7 — https://code.haverbeke.berlin/codemirror/lint.git
+  • @codemirror/search 6.7.2 — https://code.haverbeke.berlin/codemirror/search.git
+  • @codemirror/state 6.7.6 — https://code.haverbeke.berlin/codemirror/state.git
+  • @codemirror/streamparser 6.0.0 — https://code.haverbeke.berlin/codemirror/streamparser.git
+  • @codemirror/theme-one-dark 6.1.3 — https://github.com/codemirror/theme-one-dark.git
+  • @codemirror/view 6.43.14 — https://code.haverbeke.berlin/codemirror/view.git
+  • @effect/platform-browser@0.77.1(@effect/platform@0.97.2(effect@3.22.2))(effect 3.22.2) — https://github.com/Effect-TS/effect.git
+  • @effect/platform 0.97.2 — https://github.com/Effect-TS/effect.git
+  • @effect/platform@0.97.2(effect 3.22.2) — https://github.com/Effect-TS/effect.git
+  • @effect/schema@0.75.5(effect 3.22.2) — https://github.com/Effect-TS/effect.git
+  • @lezer/common 1.5.3 — https://code.haverbeke.berlin/lezer/common.git
+  • @lezer/highlight 1.2.5 — https://code.haverbeke.berlin/lezer/highlight.git
+  • @lezer/lr 1.4.11 — https://code.haverbeke.berlin/lezer/lr.git
+  • @marijn/find-cluster-break 1.0.4 — https://code.haverbeke.berlin/marijn/find-cluster-break.git
+  • @msgpackr-extract/msgpackr-extract-darwin-arm64 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @msgpackr-extract/msgpackr-extract-darwin-x64 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @msgpackr-extract/msgpackr-extract-linux-arm64 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @msgpackr-extract/msgpackr-extract-linux-arm 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @msgpackr-extract/msgpackr-extract-linux-x64 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @msgpackr-extract/msgpackr-extract-win32-x64 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • @standard-schema/spec 1.1.0 — https://github.com/standard-schema/standard-schema.git
+  • @tonaljs/abc-notation 4.9.2
+  • @tonaljs/array 4.8.5
+  • @tonaljs/chord-detect 4.9.2
+  • @tonaljs/chord-type 4.8.2
+  • @tonaljs/chord-type 5.2.0
+  • @tonaljs/chord 4.10.2
+  • @tonaljs/chord 6.2.0
+  • @tonaljs/collection 4.9.0
+  • @tonaljs/core 4.10.4
+  • @tonaljs/duration-value 4.9.0
+  • @tonaljs/interval 4.8.2
+  • @tonaljs/interval 5.1.0
+  • @tonaljs/key 4.11.3
+  • @tonaljs/midi 4.10.3
+  • @tonaljs/mode 4.9.3
+  • @tonaljs/note 4.12.2
+  • @tonaljs/pcset 4.10.2
+  • @tonaljs/pitch-distance 5.0.2
+  • @tonaljs/pitch-distance 5.0.6
+  • @tonaljs/pitch-interval 5.0.2
+  • @tonaljs/pitch-interval 6.1.1
+  • @tonaljs/pitch-note 5.0.3
+  • @tonaljs/pitch-note 6.1.1
+  • @tonaljs/pitch 5.0.1
+  • @tonaljs/pitch 5.0.2
+  • @tonaljs/progression 4.9.3
+  • @tonaljs/range 4.9.3
+  • @tonaljs/roman-numeral 4.9.2
+  • @tonaljs/scale-type 4.9.3
+  • @tonaljs/scale 4.13.5
+  • @tonaljs/time-signature 4.10.0
+  • @tonaljs/tonal 4.10.0
+  • @tonejs/midi 2.0.28 — https://github.com/Tonejs/Midi.git
+  • @types/estree 1.0.9 — https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  • @types/trusted-types 2.0.7 — https://github.com/DefinitelyTyped/DefinitelyTyped.git
+  • acorn 8.19.0 — https://github.com/acornjs/acorn.git
+  • array-flatten 3.0.0 — git://github.com/blakeembrey/array-flatten.git
+  • clsx 2.1.1 — https://github.com/lukeed/clsx.git
+  • codemirror 6.0.2 — https://github.com/codemirror/basic-setup.git
+  • crelt 1.0.7 — https://code.haverbeke.berlin/marijn/crelt.git
+  • csstype 3.2.3 — https://github.com/frenic/csstype.git
+  • effect 3.22.2 — https://github.com/Effect-TS/effect.git
+  • estree-walker 3.0.3 — https://github.com/Rich-Harris/estree-walker.git
+  • fast-check 3.23.2 — https://github.com/dubzzz/fast-check.git
+  • fft.js 4.0.4 — ssh://git@github.com/indutny/fft.js.git
+  • find-my-way-ts 0.1.6 — https://github.com/tim-smart/find-my-way-ts.git
+  • fraction.js 5.3.4 — ssh://git@github.com/rawify/Fraction.js.git
+  • jazz-midi 1.7.9 — https://github.com/jazz-soft/jazz-midi.git
+  • jzz 1.9.6 — https://github.com/jazz-soft/JZZ.git
+  • lz-string 1.5.0 — https://github.com/pieroxy/lz-string.git
+  • midi-file 1.2.4 — https://github.com/carter-thaxton/midi-file.git
+  • msgpackr-extract 3.0.4 — ssh://git@github.com/kriszyp/msgpackr-extract.git
+  • msgpackr 1.12.1 — ssh://git@github.com/kriszyp/msgpackr.git
+  • multipasta 0.2.8 — https://github.com/tim-smart/multipasta.git
+  • nanoid 5.1.16 — https://github.com/ai/nanoid.git
+  • nanostores 0.11.4 — https://github.com/nanostores/nanostores.git
+  • node-gyp-build-optional-packages 5.2.2 — https://github.com/prebuild/node-gyp-build.git
+  • pitchy 4.1.0 — https://github.com/ianprime0509/pitchy.git
+  • pure-rand 6.1.0 — https://github.com/dubzzz/pure-rand.git
+  • seroval-plugins 1.6.8 — https://github.com/lxsmnsyc/seroval.git
+  • seroval 1.6.8 — https://github.com/lxsmnsyc/seroval.git
+  • solid-js 1.9.17 — https://github.com/solidjs/solid.git
+  • style-mod 4.1.4 — https://code.haverbeke.berlin/marijn/style-mod.git
+  • w3c-keyname 2.2.8 — https://github.com/marijnh/w3c-keyname.git
+  • workbox-core 7.4.1 — https://github.com/googlechrome/workbox.git
+  • workbox-window 7.4.1 — https://github.com/googlechrome/workbox.git
+  • zod 3.25.76 — https://github.com/colinhacks/zod.git
+
+
+
+────────────────────────────────────────────────────────────────────────────
+4. Товарные знаки
+────────────────────────────────────────────────────────────────────────────
+
+AGPL (как и GPLv3) не предоставляет прав на обозначения. Наименование
+«wavecode» и оформление принадлежат ООО «Сибирские ресурсы»; настоящая
+лицензия не даёт права использовать их как собственные обозначения и не
+предоставляет права на товарные знаки третьих лиц (упомянутых в разделе 3).
+</pre>
+<footer>
+<p><a href="/">← wavecode</a> · <a href="/terms">Условия использования</a> · <a href="/privacy">Политика конфиденциальности</a> · <a href="/notice">NOTICE</a> · <a href="https://github.com/11111000000/wavecode">Исходный код</a></p>
+</footer>
+</main>
+</body>
+</html>

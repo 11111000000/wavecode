@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Unit tests for `micSnippetFromBuffers` — the single source of truth
  * for turning mic notes + transients into a Strudel snippet.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { For, type JSX } from 'solid-js';
 import {
   TransportIcon, MixerIcon, PianoIcon24, StepGridIcon,

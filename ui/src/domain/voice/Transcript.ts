@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Voice-AI transcript state: pure value object that accumulates
  * Web Speech API chunks (interim / final) and exposes a UI-friendly

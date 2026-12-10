@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 ООО «Сибирские ресурсы»
 """
 Mechanical part of the wavecode math-coding 3.7 upgrade.
 

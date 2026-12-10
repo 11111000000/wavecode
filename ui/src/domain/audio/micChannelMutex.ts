@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * `micChannelMutex` — pure state machine for "who owns the mic?":
  *   - `micDirect`         — at most one (single AudioContext + MediaStream)

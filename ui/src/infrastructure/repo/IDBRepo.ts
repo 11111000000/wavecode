@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Effect, Layer } from 'effect';
 import { get, set, del } from 'idb-keyval';
 import { Repo, type GridStateSnapshot } from '~/domain/services';

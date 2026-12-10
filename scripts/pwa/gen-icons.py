@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 ООО «Сибирские ресурсы»
 """Generate wavecode monogram PNG icons in pure Python (no Pillow/ImageMagick).
 
 Outputs three PNGs to ui/public/:

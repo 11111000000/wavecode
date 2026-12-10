@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * selectSttLayer — composition-root choice of the `STTEngine`
  * implementation. Kept out of `App.tsx` so the rule is testable

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Unit tests for `Transcript` — the value object that stores
  * Web Speech API chunks for a single voice-AI session.

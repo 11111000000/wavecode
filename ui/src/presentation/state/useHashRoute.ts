@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { createSignal, onMount, onCleanup } from 'solid-js';
 
-export type Route = 'landing' | 'app' | 'admin';
+export type Route = 'landing' | 'app' | 'admin' | 'about';
 
 /**
  * Detect the active route from BOTH the URL hash and the path name.
@@ -16,10 +18,12 @@ export type Route = 'landing' | 'app' | 'admin';
  * Resolution order (most-specific first):
  *   1. `#/admin`        — hash form, kept for backwards-compat
  *   2. `#/app`          — hash form, kept for backwards-compat
- *   3. `/admin` (path)  — restored for the `Open admin` deep-link
- *   4. `/app`  (path)   — restored for direct URL entry + share-URLs
- *   5. `/`     (path)   — landing
- *   6. otherwise        — landing (defensive)
+ *   3. `#/about`        — экран «О программе» (AGPL § 6: исходники версии)
+ *   4. `/admin` (path)  — restored for the `Open admin` deep-link
+ *   5. `/app`  (path)   — restored for direct URL entry + share-URLs
+ *   6. `/about` (path)  — тот же экран по чистому пути
+ *   7. `/`     (path)   — landing
+ *   8. otherwise        — landing (defensive)
  *
  * `useHashRoute` still listens only to `hashchange`; direct path-only
  * navigations are picked up on initial render via `readHashRoute()`. If
@@ -38,9 +42,11 @@ export const readHashRoute = (): Route => {
   const h = window.location.hash;
   if (matchesHash(h, '/admin')) return 'admin';
   if (matchesHash(h, '/app')) return 'app';
+  if (matchesHash(h, '/about')) return 'about';
   const p = window.location.pathname;
   if (matchesPath(p, '/admin')) return 'admin';
   if (matchesPath(p, '/app')) return 'app';
+  if (matchesPath(p, '/about')) return 'about';
   return 'landing';
 };
 

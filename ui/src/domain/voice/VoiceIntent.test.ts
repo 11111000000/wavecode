@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * VoiceIntent tagged-union tests: pin the discriminator set and
  * the type-guard narrowing.

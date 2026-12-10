@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * micSnippetFromBuffers — the single source of truth for turning the
  * mic pipeline's two buffers (sustained notes + percussive transients)

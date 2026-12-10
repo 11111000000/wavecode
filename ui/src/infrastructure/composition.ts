@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Layer } from 'effect';
 import { makeLiveLLMClient } from './llm/LiveLLMClient';
 import { LiveAudioEngine } from './audio/LiveAudioEngine';

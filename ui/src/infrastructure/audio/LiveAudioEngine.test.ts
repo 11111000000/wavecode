@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { describe, it, expect } from 'vitest';
 import { Effect } from 'effect';
 import { AudioEngine, type AppEnv } from '~/domain/services';

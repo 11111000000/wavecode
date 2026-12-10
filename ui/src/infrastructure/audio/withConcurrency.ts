@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Run async tasks with a max-concurrency limit. Returns results in
  * completion order (not input order). Failures are surfaced as

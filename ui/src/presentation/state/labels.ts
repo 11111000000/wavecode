@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import type { LogLevel } from '~/infrastructure/log/logger';
 import type { AgentStatus, AudioStatus } from '~/domain/types';
 import type { InputMode } from './inputMode';

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Haptic feedback helper — wraps `navigator.vibrate` for safe,
  * capability-gated, and testable use.

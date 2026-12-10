@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * DisclaimerGate — the blocking legal gate shown until the terms are
  * accepted.
@@ -27,6 +29,12 @@
  * Any edit here MUST land there in the same commit AND bump
  * `DISCLAIMER_VERSION` — the gate is the only place these clauses are
  * shown to users.
+ *
+ * 2026-12-02 — v2: проект переведён под AGPL-3.0-or-later (решение
+ * владельца от 02.12.2026, юрбаза `2026-12-02_reshenie-agpl-dlya-wavecode`).
+ * В тексте условий Apache-2.0 заменена на AGPL-3.0-or-later, правообладателем
+ * названо ООО «Сибирские ресурсы», добавлены ссылки на постоянные страницы
+ * /terms, /privacy, /license и на экран «О программе → Открытый код».
  */
 
 import { createEffect, createSignal, onCleanup, onMount, Show, type JSX } from 'solid-js';
@@ -120,7 +128,8 @@ export function DisclaimerGate(props: DisclaimerGateProps): JSX.Element {
                 (неисключительной) безвозмездной лицензии (ст. 1235 ГК РФ)
                 на использование программного обеспечения и интерфейса по
                 их прямому назначению. Исходный код распространяется по
-                открытой лицензии Apache License 2.0 (ст. 1286.1 ГК РФ).
+                открытой лицензии GNU Affero General Public License v3.0 или
+                новее — AGPL-3.0-or-later (ст. 1286.1 ГК РФ).
                 Запуск Сервиса в браузере — правомерное воспроизведение
                 программы для запуска в памяти устройства (ст. 1280 п. 1
                 ГК РФ). Срок действия лицензии — период вашего доступа к
@@ -134,9 +143,11 @@ export function DisclaimerGate(props: DisclaimerGateProps): JSX.Element {
               </h3>
               <p class="disclaimer-section__text">
                 Исключительные права на исходный код, элементы оформления и
-                наименование «wavecode» принадлежат правообладателю — Петру
-                Косову и участникам проекта (см. файл NOTICE в репозитории)
-                — и (или) третьим лицам на основании их лицензий.
+                наименование «wavecode» принадлежат правообладателю — ООО
+                «Сибирские ресурсы» (ИНН 3801122084, ОГРН 1123801004887);
+                права на сторонние компоненты принадлежат их авторам на
+                основании их лицензий (см. файл NOTICE в репозитории и на
+                странице /notice).
               </p>
               <p class="disclaimer-section__text">
                 Настоящие условия не являются договором отчуждения
@@ -146,9 +157,11 @@ export function DisclaimerGate(props: DisclaimerGateProps): JSX.Element {
                 наименования и товарных знаков в качестве собственных
                 обозначений не допускается. Использование элементов Сервиса
                 за пределами этих Условий возможно только в пределах,
-                разрешённых Apache License 2.0, — включая право на
+                разрешённых лицензией AGPL-3.0-or-later, — включая право на
                 модификацию и распространение производных работ при
-                сохранении уведомлений об авторском праве.
+                сохранении уведомлений об авторском праве. Полные условия
+                опубликованы по адресу /terms, политика обработки
+                персональных данных — /privacy, текст лицензии — /license.
               </p>
             </section>
 
@@ -179,13 +192,10 @@ export function DisclaimerGate(props: DisclaimerGateProps): JSX.Element {
 
             <p class="disclaimer-gate__note">
               Полный текст лицензии на исходный код —{' '}
-              <a
-                href="https://github.com/11111000000/wavecode/blob/master/LICENSE"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apache License 2.0
-              </a>
+              <a href="/license">AGPL-3.0-or-later</a>
+              , исходный код этой версии и условия использования — в
+              разделе{' '}
+              <a href="#/about">«О программе → Открытый код»</a>
               .
             </p>
           </div>

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import type { LayerMix } from '~/domain/types';
 import { listLayerSpans } from '~/domain/layers/layerSpans';
 import { argText } from '~/domain/strudel/parser';

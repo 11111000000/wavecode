@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { For, Show, type JSX } from 'solid-js';
 import { WavecodeLogo } from '~/presentation/components/landing/icons';
 import { openTerms } from '~/presentation/state/consentGate';
@@ -20,6 +22,8 @@ const SECTIONS: ReadonlyArray<{ title: string; links: ReadonlyArray<Link> }> = [
       { label: 'Архитектура',        href: '#architecture' },
       { label: 'Быстрый старт',   href: '#start' },
       { label: 'Условия использования', href: '#terms', onClick: openTerms },
+      { label: 'Политика конфиденциальности', href: '/privacy' },
+      { label: 'О программе и исходный код', href: '#/about' },
     ],
   },
   {
@@ -97,7 +101,11 @@ export function Footer(): JSX.Element {
       </div>
 
       <div class="l-footer__bottom">
-        <span>© 2026 wavecode · pure-frontend SPA · {`v${APP_VERSION}`}</span>
+        <span>
+          © 2026 ООО «Сибирские ресурсы» · wavecode · pure-frontend SPA ·{' '}
+          {`v${APP_VERSION}`} ·{' '}
+          <a href="/license" class="l-footer__link">AGPL-3.0-or-later</a>
+        </span>
         <span class="l-footer__bottom-links">
           <span>Geist Sans + Geist Mono</span>
           <span>Webkit · Chrome · Firefox · Safari 16+</span>

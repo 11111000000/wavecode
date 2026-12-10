@@ -4,6 +4,18 @@
   "private": true,
   "description": "Live-coding music studio (browser SPA). ui/ is the workspace; root scripts delegate to ui/.",
   "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "ООО «Сибирские ресурсы» <wavecode-security@kosov.online>",
+  "contributors": "wavecode contributors",
+  "homepage": "https://wavecode.sibres.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/11111000000/wavecode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/11111000000/wavecode/issues"
+  },
+  "copyright": "Copyright (C) 2026 ООО «Сибирские ресурсы»",
   "engines": {
     "node": ">=20.10"
   },

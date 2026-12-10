@@ -7,7 +7,7 @@
 > 🇷🇺 **Русская версия:** [README.md](README.md) · 🇬🇧 This file is the English translation
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"/></a>
+  <a href="License"><img alt="License" src="https://img.shields.io/badge/License-AGPL_3.0_or_later-blue.svg"/></a>
   <a href=".github/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/11111000000/wavecode/ci.yml?branch=master&label=CI&logo=githubactions&logoColor=white"/></a>
   <a href="https://wavecode.sibres.tech/"><img alt="Live demo" src="https://img.shields.io/badge/demo-wavecode.sibres.tech-ffb547?logo=googlechrome&logoColor=white"/></a>
   <a href="https://github.com/11111000000/wavecode"><img alt="Repo" src="https://img.shields.io/badge/gitverse-11111000000/wavecode-1f6feb?logo=git&logoColor=white"/></a>
@@ -168,7 +168,7 @@ wavecode/
 ├── README.md              this file (EN) — translation
 ├── README.en.md           this file
 ├── AGENTS.md              AI-agent protocol (math-coding, git)
-├── LICENSE                Apache-2.0
+├── LICENSE                AGPL-3.0-or-later
 ├── NOTICE                 third-party attributions
 ├── CONTRIBUTING.md        how to contribute
 ├── CHANGELOG.md           release history
@@ -216,7 +216,18 @@ Issue templates: [bug report](.github/ISSUE_TEMPLATE/bug.yml) · [feature reques
 
 ## License
 
-[Apache License 2.0](LICENSE) — Copyright © 2026 Petr Kosov and contributors. Full text in [LICENSE](LICENSE). Third-party attributions in [NOTICE](NOTICE).
+[GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)](LICENSE) —
+Copyright © 2026 Sibres Resources LLC (ООО «Сибирские ресурсы»). Full text in
+[LICENSE](LICENSE), third-party attributions in [NOTICE](NOTICE).
+
+Since 2026-12-02 the project is distributed as open source: the owner's
+decision follows the direct `superdough` dependency (AGPL-3.0-or-later) —
+under AGPL § 6 the licence terms apply to the combined work. Copies handed
+out before that date stay under Apache-2.0 (those grants are irrevocable).
+
+The source of this exact version, the licence text and NOTICE are available
+in the app («About → Open code») and at `/license`, `/notice`, `/terms` and
+`/privacy` on [wavecode.sibres.tech](https://wavecode.sibres.tech).
 
 ## Contact
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { triggerHaptic, triggerSnapPulse, cancelHaptic } from './haptics';
 

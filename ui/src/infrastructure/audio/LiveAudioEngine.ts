@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { Effect, Layer } from 'effect';
 import { AudioEngine, type LiveParam } from '~/domain/services';
 import type * as CoreModule from '@strudel/core';

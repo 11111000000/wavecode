@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * pianoTranscribe — pure function turning a piano REC buffer into a
  * Strudel-score fragment via mini-notation.

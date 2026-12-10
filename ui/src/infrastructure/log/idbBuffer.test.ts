@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 // `vi.mock` is hoisted to the top of the file by vitest, so the factory

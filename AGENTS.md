@@ -179,6 +179,39 @@ Composer (`~/Projects/Composer/`) — **отдельный backend-проект 
 - Деплой: **только локально** на angara-1 через `./bin/deploy.sh` (см. ниже). Ни GitHub Actions, ни GitVerse Actions прод не разворачивают
 - Никаких Nix-выходов, никакой контейнеризации — фронтенд деплоится как SPA
 
+## Лицензия и правовые страницы
+
+С 02.12.2026 проект под **AGPL-3.0-or-later** (решение владельца от
+02.12.2026, записка юриста `ЮрОтдел/1_projects/05_wavecode/2026-12-02_reshenie-agpl-dlya-wavecode.md`).
+Основание — прямой импорт `superdough` (AGPL-3.0-or-later): по AGPL § 6
+условия лицензии распространяются на произведение целиком.
+
+Что это значит для кода:
+
+- `LICENSE` — полный текст AGPL-3.0; `NOTICE` — атрибуция (superdough +
+  весь prod-closure, 114 пакетов). Пересобрать: `python3 scripts/notice-deps.py`.
+- SPDX-шапка (`AGPL-3.0-or-later` + copyright ООО) стоит в каждом файле
+  первого лица. Проверить/добавить: `python3 scripts/add-spdx-headers.py`.
+- Историю коммитов и прежний `LICENSE` не переписываем: копии, отданные до
+  02.12.2026, остаются под Apache-2.0 (права безотзывны).
+
+Правовые страницы (их отдаёт Caddy из `ui/dist/` через `try_files {path}.html`):
+
+| Адрес | Что | Источник |
+|---|---|---|
+| `/terms` | Пользовательское соглашение | `ui/public/terms.html` |
+| `/privacy` | Политика обработки персональных данных | `ui/public/privacy.html` |
+| `/license` | Текст AGPL-3.0 | генерируется из `LICENSE` |
+| `/notice` | Атрибуция сторонних компонентов | генерируется из `NOTICE` |
+
+`/license` и `/notice` собираются скриптом: `python3 scripts/build-legal-pages.py`
+(после правки `LICENSE`/`NOTICE` — прогнать, иначе страницы разойдутся с
+репозиторием).
+
+В приложении есть экран «О программе → Открытый код» (`#/about`): версия,
+коммит сборки, ссылка на исходники ТОЧНЫЙ версии, лицензия, NOTICE — это
+AGPL § 6 (передача исходников) и § 13 (сетевое взаимодействие).
+
 ## Deployment
 
 Production: https://wavecode.sibres.tech/ (Caddy на angara-1, обслуживает
@@ -210,13 +243,31 @@ Service `wavecode` нет: имя `wavecode.tail347ae6.ts.net` не резолв
 1. Проверяет `ui/.env.local` (per-app LLM-ключ) и `/etc/secrets/llm-proxy/master.key`.
 2. `pnpm install` (если нет `node_modules`).
 3. `pnpm build` — `tsc --noEmit && vite build` → `ui/dist/`.
-4. `sudo cp -r ui/dist/* → /var/lib/wavecode/dist/` (владелец `caddy:caddy`).
+4. Сканирует `ui/dist` на master-ключ LiteLLM: ключ в бандле означает
+   открытый доступ к LLM от имени ООО, такую сборку не выкладываем.
+5. `sudo cp -r ui/dist/* → /var/lib/wavecode/dist/` (владелец `caddy:caddy`).
 
 Caddy подхватывает новую статику без reload — перезаписи файлов
 достаточно. Если менялся `ui/.env.local` (per-app LLM-ключ) —
 `systemctl reload caddy` вручную, это **не** входит в `deploy.sh`.
 
 Идемпотентно: можно запускать сколько угодно раз.
+
+### LLM-ключ: в сборку — только per-app
+
+Master-ключ LiteLLM в бандл не попадает никогда: приложение из RuStore —
+это распространение, ключ уедет наружу навсегда. `bin/check-llm-key.sh`
+останавливает сборку, если `VITE_LLM_PROXY_KEY` совпадает с серверным
+master-ключом; `bin/deploy.sh` дополнительно сканирует готовый `ui/dist`.
+
+Per-app ключ выпускается виртуальными ключами LiteLLM (`/key/generate`) —
+сейчас этот endpoint отдаёт 500, потому что у прокси не настроена БД.
+Это инфраструктурная задача (репозиторий AngaraConfig,
+`services/llm-proxy.nix`), не здесь. Пока ключа нет — LLM-функции не
+работают, но публичная сборка остаётся безопасной.
+
+Аварийный обход (только локальная отладка, не для публикации):
+`WAVECODE_ALLOW_MASTER_KEY=1 bash bin/check-llm-key.sh`.
 
 ### Чего нет (и не будет)
 
@@ -300,5 +351,5 @@ Wavecode остаётся beat-maker'ом, который нельзя слом�
 mathc run
 ```
 
-Every verb: mathc help mathc init mathc goal mathc add mathc run mathc map mathc next mathc context mathc waive mathc record mathc install mathc doctor mathc adopt mathc import-adr mathc import-junit mathc authorize mathc approve mathc re-evaluate mathc review-source mathc review-decision mathc migrate mathc mcp
+Every verb: mathc help mathc init mathc goal mathc add mathc run mathc map mathc next mathc context mathc waive mathc record mathc install mathc doctor mathc compact mathc adopt mathc import-adr mathc import-junit mathc authorize mathc approve mathc re-evaluate mathc review-source mathc review-decision mathc migrate mathc mcp mathc archive mathc bundle mathc amend
 <!-- math-coding:end -->

@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 ООО «Сибирские ресурсы» */
+/* About — экран «О программе»: блок «Открытый код» (AGPL § 6, § 13).
+   Только токены из styles/tokens.css: check-zen-ui не даёт заводить
+   собственные цвета и висячие var() вне файла токенов. */
+
+.about {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: var(--lh-relaxed);
+}
+
+.about__title { margin: 0 0 var(--space-xs); font-size: var(--fs-display); letter-spacing: var(--ls-tight); }
+.about__lead { margin: 0 0 var(--space-xl); color: var(--fg-dim); }
+
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin: 0 0 var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.about__fact dt { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--ls-caps); color: var(--fg-dim); }
+.about__fact dd { margin: var(--space-xs) 0 0; font-family: var(--font-mono); font-size: var(--fs-sm); }
+.about__section { margin-bottom: var(--space-xl); }
+.about__section-title { margin: 0 0 var(--space-sm); font-size: var(--fs-lg); }
+.about__links { margin: 0 0 var(--space-sm); padding-left: var(--space-lg); }
+.about__links li { margin-bottom: var(--space-xs); }
+.about__link-note { color: var(--fg-dim); font-size: var(--fs-sm); }
+.about__note {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--border-strong);
+  color: var(--fg-dim);
+  font-size: var(--fs-sm);
+}
+.about a { color: var(--primary); }

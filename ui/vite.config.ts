@@ -1,18 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import solid from 'vite-plugin-solid';
 import { VitePWA } from 'vite-plugin-pwa';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const pkg = JSON.parse(
   readFileSync(resolve(__dirname, 'package.json'), 'utf8'),
 ) as { version: string };
 
+/**
+ * Коммит, из которого собрана эта версия.
+ *
+ * Нужен для AGPL § 6: ссылка на исходники должна вести на ТОЧНУЮ версию,
+ * а не на `master`. Берём коммит из git; если git недоступен (сборка в
+ * песочнице, публикация без VCS) — из переменной окружения
+ * WAVECODE_BUILD_COMMIT, иначе честное «unknown».
+ */
+const resolveBuildCommit = (): string => {
+  const fromEnv = process.env.WAVECODE_BUILD_COMMIT;
+  if (fromEnv && fromEnv.trim().length > 0) return fromEnv.trim();
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: __dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return 'unknown';
+  }
+};
+
 export default defineConfig({
   define: {
     // Landing footer prints the real package version — see src/version.ts.
     __APP_VERSION__: JSON.stringify(pkg.version),
+    // Коммит сборки — экран «О программе → Открытый код» (AGPL § 6).
+    __APP_COMMIT__: JSON.stringify(resolveBuildCommit()),
   },
   plugins: [
     solid(),

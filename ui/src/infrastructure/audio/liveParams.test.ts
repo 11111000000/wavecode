@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { describe, it, expect, vi } from 'vitest';
 import { LiveParamController } from './liveParams';
 import type { LiveParam, LiveParamName } from '~/domain/services';

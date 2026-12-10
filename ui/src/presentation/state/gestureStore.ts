@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { createSignal } from 'solid-js';
 import { Effect } from 'effect';
 import { AudioEngine, type LiveParam, type LiveParamName } from '~/domain/services';

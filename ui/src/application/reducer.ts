@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import type { AppState, AgentStatus, AudioStatus, LayerMix, Message, Role } from '~/domain/types';
 import { HISTORY_LIMIT, makeLayerMix } from '~/domain/types';
 import { applyEdit } from '~/domain/tools/editScore';

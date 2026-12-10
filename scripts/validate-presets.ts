@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 // scripts/validate-presets.ts
 //
 // CLI: run validatePreset() (from ui/src/domain/presets.ts) against every

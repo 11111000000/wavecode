@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import type { PitchFrame } from '~/domain/audio/micCapture';
 import type { Transient, TransientFrame, TransientState } from '~/domain/audio/transient';
 import { feedTransient, initialTransientState } from '~/domain/audio/transient';

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * Consent gate state — who has accepted the site terms, and whether the
  * blocking overlay should be up.
@@ -23,8 +25,12 @@ import { createMemo, createSignal, onCleanup, onMount, type Accessor } from 'sol
 /**
  * Bump when the wording changes: every stored acceptance of an older
  * version stops matching and the gate comes back.
+ *
+ * v2 (2026-12-02) — переход на AGPL-3.0-or-later: в тексте условий
+ * Apache-2.0 заменена на AGPL-3.0-or-later, правообладателем названо
+ * ООО «Сибирские ресурсы».
  */
-export const DISCLAIMER_VERSION = 'v1';
+export const DISCLAIMER_VERSION = 'v2';
 
 export const TERMS_STORAGE_KEY = 'wavecodeTermsAccepted';
 

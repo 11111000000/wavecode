@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * AST-based score splice: append a snippet into the top-level
  * `stack(...)` of an existing score, OR in-place replace one or more

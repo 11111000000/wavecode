@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * `STTEngine` is a `Context.Tag` whose shape (the second parameter
  * to the generic) is the service interface. This test pins the

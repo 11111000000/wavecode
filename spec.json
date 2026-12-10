@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "goal": {
     "text": "Wavecode остаётся beat-maker'ом, который нельзя сломать незаметно: архитектурные инварианты, камера, деплой, секреты и запись решений проверяются свежими воспроизводимыми проверками, а не договорённостями.",
     "scope": [
@@ -23,6 +23,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -46,6 +49,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -69,6 +75,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -92,6 +101,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -118,6 +130,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -141,6 +156,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -164,6 +182,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -187,6 +208,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -214,6 +238,9 @@
         "review": null
       },
       "owner": "az",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -236,10 +263,10 @@
         "digest": "fea39eb221e7b9a9376d86caf79b2b3856222154c8f4f0b30b3bee3389ebd087",
         "review": null
       },
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * ServerWhisperSTT — infrastructure-layer `STTEngine` that records
  * the mic locally and transcribes it on the server

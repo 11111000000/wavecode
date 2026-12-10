@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * voiceAIStore — presentation-layer signals + Effect orchestrator
  * wrapper for the voice-AI mini-FAB.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * intentRouter — pure dispatcher from `VoiceIntent` to use cases
  * and service calls. Sits at the application layer because it

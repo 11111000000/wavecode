@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * FallbackSTT tests — the retry policy, which is the only thing this
  * file decides. Both engines are in-process fakes; the real engines

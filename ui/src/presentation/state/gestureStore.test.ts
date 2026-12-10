@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type { ControlEvent, HandFrame, Landmark } from '~/domain/gesture/types';
 import type { GestureCaptureOptions } from '~/infrastructure/gesture/GestureCapture';

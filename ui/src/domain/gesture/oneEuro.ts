@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 ООО «Сибирские ресурсы»
 /**
  * The 1€ filter (Casiez, Roussel & Vogel, CHI 2012).
  *
